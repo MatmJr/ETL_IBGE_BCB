@@ -1,0 +1,26 @@
+{
+    "pnadcOcupacaoTri": {
+        "descricao":"4096- Taxa de participação na força de trabalho, na semana de referência, das pessoas de 14 anos ou mais de idade",
+        "url":"https://servicodados.ibge.gov.br/api/v3/agregados/4093/periodos/{data}/variaveis/4096?localidades=N1[all]|N3[all]&classificacao=2[all]",
+        "nome_tabela":"pnadc_4093_ocupacaotri",
+        "unique_columns": ["estado", "categoria", "periodo"],
+        "update_columns":["valor"],
+        "csv_file":"pnadc_4093_ocupacaoTri.csv"
+    },
+    "pnadcDesocupacaoTri": {
+        "descricao":"4099- Taxa de desocupação, na semana de referência, das pessoas de 14 anos ou mais de idade",
+        "url":"https://servicodados.ibge.gov.br/api/v3/agregados/4093/periodos/{data}/variaveis/4099?localidades=N1[all]|N3[all]&classificacao=2[all]",
+        "nome_tabela":"pnadc_4093_desocupacaotri",
+        "unique_columns": ["estado", "categoria", "periodo"],
+        "update_columns":["valor"],
+        "csv_file":"pnadc_4093_desocupacaoTri.csv"
+    },
+    "pnadcInformalidadeTri": {
+        "descricao":"12466- Taxa de informalidade das pessoas de 14 anos ou mais de idade ocupadas na semana de referência",
+        "url":"https://servicodados.ibge.gov.br/api/v3/agregados/4093/periodos/{data}/variaveis/12466?localidades=N1[all]|N3[all]&classificacao=2[all]",
+        "nome_tabela":"pnadc_4093_informalidadetri",
+        "unique_columns": ["estado", "categoria", "periodo"],
+        "update_columns":["valor"],
+        "csv_file":"pnadc_4093_informalidadeTri.csv"
+    }
+}

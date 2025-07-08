@@ -1,0 +1,34 @@
+{
+    "pmcVVm1": {
+        "descricao": "11708- PMC - Variação mês/mês imediatamente anterior, com ajuste sazonal (M/M-1)",
+        "url": "https://servicodados.ibge.gov.br/api/v3/agregados/8881/periodos/{data}/variaveis/11708?localidades=N1[all]|N3[all]&classificacao=11046[56736]",
+        "nome_tabela": "pmc_8881_vv_m1",
+        "unique_columns": ["localidade", "periodo"], 
+        "update_columns": ["valor"],
+        "csv_file": "pmc_8881_VVm1.csv"
+    },
+    "pmcVVm12": {
+        "descricao": "11709- PMC - Variação mês/mesmo mês do ano anterior (M/M-12)",
+        "url": "https://servicodados.ibge.gov.br/api/v3/agregados/8881/periodos/{data}/variaveis/11709?localidades=N1[all]|N3[all]&classificacao=11046[56736]",
+        "nome_tabela": "pmc_8881_vv_m12",
+        "unique_columns": ["localidade", "periodo"], 
+        "update_columns": ["valor"],
+        "csv_file": "pmc_8881_VVm12.csv"
+    },
+    "pmcVVAcM1": {
+        "descricao": "11710- PMC - Variação acumulada no ano (em relação ao mesmo período do ano anterior)",
+        "url": "https://servicodados.ibge.gov.br/api/v3/agregados/8881/periodos/{data}/variaveis/11710?localidades=N1[all]|N3[all]&classificacao=11046[56736]",
+        "nome_tabela": "pmc_8881_vv_ac_m1",
+        "unique_columns": ["localidade", "periodo"], 
+        "update_columns": ["valor"],
+        "csv_file": "pmc_8881_VVAcM1.csv"
+    },
+    "pmcVVAcM12": {
+        "descricao": "11711- PMC - Variação acumulada em 12 meses (em relação ao período anterior de 12 meses)",
+        "url": "https://servicodados.ibge.gov.br/api/v3/agregados/8881/periodos/{data}/variaveis/11711?localidades=N1[all]|N3[all]&classificacao=11046[56736]",
+        "nome_tabela": "pmc_8881_vv_ac_m12",
+        "unique_columns": ["localidade", "periodo"], 
+        "update_columns": ["valor"],
+        "csv_file": "pmc_8881_VVAcM12.csv"
+    }
+}

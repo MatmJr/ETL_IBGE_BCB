@@ -1,0 +1,51 @@
+{
+    "ipcaVariacaoBrasil": {
+     "descricao":"63 - IPCA - Variação mensal - Brasil",
+     "url":"https://servicodados.ibge.gov.br/api/v3/agregados/7060/periodos/{data}/variaveis/63?localidades=N1[all]&classificacao=315[all]",
+     "nome_tabela":"ipca_7060_brasil",
+     "unique_columns": ["grupo", "subgrupo", "item", "subitem", "localidade", "periodo"],
+     "update_columns":["valor"],
+     "csv_file":"ipca_7060_brasil.csv"
+},
+     "ipcaVariacaoAcumuladaBrasil": {
+     "descricao":"69- IPCA - Variação acumulada no ano - Brasil",
+     "url":"https://servicodados.ibge.gov.br/api/v3/agregados/7060/periodos/{data}/variaveis/69?localidades=N1[all]&classificacao=315[all]",
+     "nome_tabela":"ipca_7060_acbrasil",
+     "unique_columns": ["grupo", "subgrupo", "item", "subitem", "localidade", "periodo"],
+     "update_columns":["valor"],
+     "csv_file":"ipca_7060_AcBrasil.csv"
+},
+     "ipcaVariacaoAcumulada12Brasil": {
+     "descricao":"2265- IPCA - Variação acumulada em 12 meses - Brasil",
+     "url":"https://servicodados.ibge.gov.br/api/v3/agregados/7060/periodos/{data}/variaveis/2265?localidades=N1[all]&classificacao=315[all]",
+     "nome_tabela":"ipca_7060_ac12brasil",
+     "unique_columns": ["grupo", "subgrupo", "item", "subitem", "localidade", "periodo"],
+     "update_columns":["valor"],
+     "csv_file":"ipca_7060_Ac12Brasil.csv"
+},
+     "ipcaVariacaoRecife": {
+     "descricao":"63 - IPCA - Variação mensal - Recife",
+     "url":"https://servicodados.ibge.gov.br/api/v3/agregados/7060/periodos/{data}/variaveis/63?localidades=N7[2601]&classificacao=315[all]",
+     "nome_tabela":"ipca_7060_recife",
+     "unique_columns": ["grupo", "subgrupo", "item", "subitem", "localidade", "periodo"],
+     "update_columns":["valor"],
+     "csv_file":"ipca_7060_recife.csv"
+},
+
+    "ipcaVariacaoAcumuladaRecife": {
+        "descricao":"69- IPCA - Variação acumulada no ano - Recife",
+        "url":"https://servicodados.ibge.gov.br/api/v3/agregados/7060/periodos/{data}/variaveis/69?localidades=N7[2601]&classificacao=315[all]",
+        "nome_tabela":"ipca_7060_acrecife",
+        "unique_columns": ["grupo", "subgrupo", "item", "subitem", "localidade", "periodo"],
+        "update_columns":["valor"],
+        "csv_file":"ipca_7060_AcRecife.csv"
+},
+    "ipcaVariacaoAcumulada12Recife": {
+        "descricao":"2265- IPCA - Variação acumulada em 12 meses - Recife",
+        "url":"https://servicodados.ibge.gov.br/api/v3/agregados/7060/periodos/{data}/variaveis/2265?localidades=N7[2601]&classificacao=315[all]",
+        "nome_tabela":"ipca_7060_ac12recife",
+        "unique_columns": ["grupo", "subgrupo", "item", "subitem", "localidade", "periodo"],
+        "update_columns":["valor"],
+        "csv_file":"ipca_7060_Ac12Recife.csv"
+}
+}

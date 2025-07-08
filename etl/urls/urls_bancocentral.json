@@ -1,0 +1,11 @@
+{
+    "bc_transacoescartoes": {
+        "descricao":"Quantidade de cartões emitidos e ativos e transações realizadas com este instrumento de pagamento no trimestre.",
+        "url":"https://olinda.bcb.gov.br/olinda/servico/MPV_DadosAbertos/versao/v1/odata/Quantidadeetransacoesdecartoes(trimestre=@trimestre)?@trimestre=%27{data}%27&$format=json",
+        "nome_tabela":"bc_transacoescartoes",
+        "unique_columns": ["trimestre", "nomeBandeira", "nomeFuncao", "produto"],
+        "update_columns":["qtdCartoesEmitidos", "qtdCartoesAtivos", "qtdTransacoesNacionais", "valorTransacoesNacionais", "qtdTransacoesInternacionais", "valorTransacoesInternacionais"],
+        "csv_file":"bc_transacoescartoes.csv"
+    }
+}
+
