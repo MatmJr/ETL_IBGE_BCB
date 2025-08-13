@@ -26,7 +26,7 @@ class UpdateDB:
         Atualiza os dados da base de dados 8881 do IBGE.
         """
 
-        with open("estudos/etl/urls/urls_8881.json", "r") as file:
+        with open("./etl/urls/urls_8881.json", "r") as file:
             urls = json.load(file)
 
         for key, config in urls.items():
@@ -54,7 +54,7 @@ class UpdateDB:
         """
         Atualiza os dados da base de dados 8883 do IBGE.
         """
-        with open("estudos/etl/urls/urls_8883.json", "r") as file:
+        with open("./etl/urls/urls_8883.json", "r") as file:
             urls = json.load(file)
 
         for key, config in urls.items():
@@ -73,7 +73,7 @@ class UpdateDB:
         """
         Atualiza os dados da base de dados 8688 do IBGE.
         """
-        with open("estudos/etl/urls/urls_8688.json", "r") as file:
+        with open("./etl/urls/urls_8688.json", "r") as file:
             urls = json.load(file)
 
         for key, config in urls.items():
@@ -92,7 +92,7 @@ class UpdateDB:
         """
         Atualiza os dados da base de dados 8693 do IBGE.
         """
-        with open("estudos/etl/urls/urls_8693.json", "r") as file:
+        with open("./etl/urls/urls_8693.json", "r") as file:
             urls = json.load(file)
 
         for key, config in urls.items():
@@ -111,7 +111,7 @@ class UpdateDB:
         """
         Atualiza os dados da base de dados 4093 do IBGE.
         """
-        with open("estudos/etl/urls/urls_4093.json", "r") as file:
+        with open("./etl/urls/urls_4093.json", "r") as file:
             urls = json.load(file)
 
         for key, config in urls.items():
@@ -130,7 +130,7 @@ class UpdateDB:
         """
         Atualiza os dados da base de dados 7060 do IBGE.
         """
-        with open("estudos/etl/urls/urls_7060.json", "r") as file:
+        with open("./etl/urls/urls_7060.json", "r") as file:
             urls = json.load(file)
 
         for key, config in urls.items():
@@ -149,7 +149,7 @@ class UpdateDB:
         """
         Atualiza os dados do Banco Central do Brasil.
         """
-        with open("estudos/etl/urls/urls_bancocentral.json", "r") as file:
+        with open("./etl/urls/urls_bancocentral.json", "r") as file:
             urls = json.load(file)
 
         for key, config in urls.items():

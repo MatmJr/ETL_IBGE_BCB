@@ -4,6 +4,7 @@ import pandas as pd
 import numpy as np
 import os
 from sqlalchemy.dialects.sqlite import insert as sqlite_insert
+from dotenv import load_dotenv
 # Diretório onde o arquivo será salvo
 # directory = "datasets"
 
@@ -11,6 +12,11 @@ from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 # if not os.path.exists(directory):
 #     os.makedirs(directory)
 
+_ = load_dotenv()
+DB_HOST = os.getenv("DB_HOST")
+DB_USER = os.getenv("DB_USER")
+DB_PASSWORD = os.getenv("DB_PASSWORD")
+DB_NAME = os.getenv("DB_NAME")
 
 class PersistenceManager:
     
@@ -125,7 +131,7 @@ class PersistenceManager:
         if self.df is not None:
             try:
                 # Conectar ao banco MySQL no RDS
-                engine = create_engine(f"mysql+pymysql://{db_user}:{db_password}@{db_host}/{db_name}")
+                engine = create_engine(f"mysql+pymysql://{DB_USER}:{DB_PASSWORD}@{DB_HOST}/{DB_NAME}")
                 insp = inspect(engine)
                 metadata = MetaData()
                 
@@ -164,7 +170,7 @@ class PersistenceManager:
                         )
                         connection.execute(stmt)
                 
-                print(f'Dados salvos na tabela "{nome_tabela}" do banco MySQL "{db_name}".')
+                print(f'Dados salvos na tabela "{nome_tabela}" do banco MySQL "{DB_NAME}".')
             except Exception as e:
                 print("Erro ao salvar os dados no banco de dados MySQL:", e)
         else:
