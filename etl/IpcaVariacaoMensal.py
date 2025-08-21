@@ -84,7 +84,9 @@ class IpcaVariacaoMensal(RequestsClass, PersistenceManager):
                                             "item": "Geral",
                                             "subitem": "Geral",
                                             "localidade": localidade,
-                                            "periodo": pd.to_datetime(f"{ano}-{mes}-01"),
+                                            "periodo": pd.to_datetime(
+                                                f"{ano}-{mes}-01"
+                                            ),
                                             "valor": valor_float,
                                         }
                                     )
@@ -116,7 +118,9 @@ class IpcaVariacaoMensal(RequestsClass, PersistenceManager):
                                             "item": current_item,
                                             "subitem": subitem,
                                             "localidade": localidade,
-                                            "periodo": pd.to_datetime(f"{ano}-{mes}-01"),
+                                            "periodo": pd.to_datetime(
+                                                f"{ano}-{mes}-01"
+                                            ),
                                             "valor": valor_float,
                                         }
                                     )
@@ -140,7 +144,9 @@ class IpcaVariacaoMensal(RequestsClass, PersistenceManager):
                                             "item": "Geral",
                                             "subitem": "Geral",
                                             "localidade": localidade,
-                                            "periodo": pd.to_datetime(f"{ano}-{mes}-01"),
+                                            "periodo": pd.to_datetime(
+                                                f"{ano}-{mes}-01"
+                                            ),
                                             "valor": valor_float,
                                         }
                                     )

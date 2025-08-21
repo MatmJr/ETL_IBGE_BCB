@@ -5,6 +5,7 @@ from etl.PmsReceitaNominal import *
 from etl.PmsReceitaNominalLocalidades import *
 from etl.PnadcTaxaOcupacao import *
 from etl.IpcaVariacaoMensal import *
+from etl.IpcaNumeroIndice import *
 
 from dotenv import load_dotenv
 import os
@@ -49,6 +50,25 @@ class UpdateDB:
             #     db_name=DB_NAME,
             #     nome_tabela=config["nome_tabela"]
             # )
+
+    def UpdateIpcaNumeroIndice(self, data):
+        """
+        Atualiza os dados da base de dados 1737 do IBGE.
+        """
+        with open("./etl/urls/urls_1737.json", "r") as file:
+            urls = json.load(file)
+
+        for key, config in urls.items():
+            etl = IpcaNumeroIndice(config["url"])
+
+            etl.etlLocal(
+                "resultados",
+                data,
+                config["nome_tabela"],
+                config["unique_columns"],
+                config["update_columns"],
+                config["csv_file"],
+            )
 
     def UpdatePmcAtividades(self, data):
         """
@@ -144,7 +164,7 @@ class UpdateDB:
                 config["update_columns"],
                 config["csv_file"],
             )
-    
+
     def UpdateBancoCentral(self, data):
         """
         Atualiza os dados do Banco Central do Brasil.

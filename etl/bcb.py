@@ -11,7 +11,6 @@ class EtlBcb(RequestsClass, PersistenceManager):
         self.dados = None
         self.df = None
 
-    
     def transformarDados(self, chave_json):
         """
         Converte os dados do formato do dataframe `df` em uma tabela com as séries temporais
@@ -80,5 +79,3 @@ class EtlBcb(RequestsClass, PersistenceManager):
         except ValueError:
             print(f"Erro ao converter o mês/ano: {AnoMes}")
             return pd.NaT  # Retorna data nula se houver erro
-
-    

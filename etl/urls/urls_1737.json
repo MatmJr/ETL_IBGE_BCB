@@ -1,0 +1,34 @@
+{
+    "numIndiceIPCA": {
+        "descricao":"2266- IPCA - Número-índice (base: dezembro de 1993 = 100)",
+        "url":"https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/{data}/variaveis/2266?localidades=N1[all]",
+        "nome_tabela":"numIndiceIPCA",
+        "unique_columns": ["periodo"],
+        "update_columns":["valor"],
+        "csv_file":"numIndiceIPCA.csv"
+    },
+    "numIndiceIPCAVM": {
+        "descricao":"63- IPCA - Variação mensal",
+        "url":"https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/{data}/variaveis/63?localidades=N1[all]",
+        "nome_tabela":"numIndiceIPCAVM",
+        "unique_columns": ["periodo"],
+        "update_columns":["valor"],
+        "csv_file":"numIndiceIPCAVM.csv"
+    },
+    "numIndiceIPCAAA": {
+        "descricao":"69- IPCA - Variação acumulada no ano",
+        "url":"https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/{data}/variaveis/69?localidades=N1[all]",
+        "nome_tabela":"numIndiceIPCAAA",
+        "unique_columns": ["periodo"],
+        "update_columns":["valor"],
+        "csv_file":"numIndiceIPCAAA.csv"
+    },
+    "numIndiceIPCAA12": {
+        "descricao":"2265- IPCA - Variação acumulada em 12 meses",
+        "url":"https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/{data}/variaveis/2265?localidades=N1[all]",
+        "nome_tabela":"numIndiceIPCA12",
+        "unique_columns": ["periodo"],
+        "update_columns":["valor"],
+        "csv_file":"numIndiceIPCA12.csv"
+    }
+}

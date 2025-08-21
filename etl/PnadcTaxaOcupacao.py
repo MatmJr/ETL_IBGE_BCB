@@ -62,7 +62,9 @@ class PnadcTaxaOcupacao(RequestsClass, PersistenceManager):
                                     {
                                         "estado": estado,
                                         "categoria": categoria,
-                                        "periodo": pd.to_datetime(f"{ano}-{mes}-01"),  # Inclui o dia no formato YYYY-MM-DD
+                                        "periodo": pd.to_datetime(
+                                            f"{ano}-{mes}-01"
+                                        ),  # Inclui o dia no formato YYYY-MM-DD
                                         "valor": float(valor),
                                     }
                                 )

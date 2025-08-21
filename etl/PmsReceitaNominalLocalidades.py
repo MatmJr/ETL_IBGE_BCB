@@ -69,7 +69,9 @@ class PmsReceitaNominalLocalidades(RequestsClass, PersistenceManager):
                                 {
                                     "localidade": estado,
                                     "categoria": categoria,
-                                    "periodo": pd.to_datetime(f"{periodo[:4]}-{periodo[4:]}-01"),
+                                    "periodo": pd.to_datetime(
+                                        f"{periodo[:4]}-{periodo[4:]}-01"
+                                    ),
                                     "valor": float(valor_float),
                                 }
                             )

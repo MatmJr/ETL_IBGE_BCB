@@ -1,10 +1,22 @@
-from sqlalchemy import create_engine, inspect, MetaData, Table, Column, Integer, Float, String, Date, DateTime
+from sqlalchemy import (
+    create_engine,
+    inspect,
+    MetaData,
+    Table,
+    Column,
+    Integer,
+    Float,
+    String,
+    Date,
+    DateTime,
+)
 from sqlalchemy.dialects.mysql import insert as mysql_insert
 import pandas as pd
 import numpy as np
 import os
 from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 from dotenv import load_dotenv
+
 # Diretório onde o arquivo será salvo
 # directory = "datasets"
 
@@ -18,8 +30,8 @@ DB_USER = os.getenv("DB_USER")
 DB_PASSWORD = os.getenv("DB_PASSWORD")
 DB_NAME = os.getenv("DB_NAME")
 
+
 class PersistenceManager:
-    
 
     def salvarSqlite(self, nome_tabela, unique_columns, update_columns):
         """
@@ -126,18 +138,20 @@ class PersistenceManager:
         etl.salvarMysql("minha_tabela", unique_columns=["localidade", "periodo"], update_columns=["valor"])
         """
 
-        
-
         if self.df is not None:
             try:
                 # Conectar ao banco MySQL no RDS
-                engine = create_engine(f"mysql+pymysql://{DB_USER}:{DB_PASSWORD}@{DB_HOST}/{DB_NAME}")
+                engine = create_engine(
+                    f"mysql+pymysql://{DB_USER}:{DB_PASSWORD}@{DB_HOST}/{DB_NAME}"
+                )
                 insp = inspect(engine)
                 metadata = MetaData()
-                
+
                 # Se a tabela não existir, cria-a definindo as colunas de unicidade como chave primária
                 if nome_tabela not in insp.get_table_names():
-                    print(f'Tabela "{nome_tabela}" não existe. Será criada automaticamente.')
+                    print(
+                        f'Tabela "{nome_tabela}" não existe. Será criada automaticamente.'
+                    )
                     colunas = []
                     for col_name, dtype in self.df.dtypes.items():
                         tipo_str = str(dtype)
@@ -152,15 +166,15 @@ class PersistenceManager:
                         else:
                             col_type = String(100)
                         colunas.append(Column(col_name, col_type, primary_key=pk))
-                    
+
                     tabela = Table(nome_tabela, metadata, *colunas)
                     metadata.create_all(engine)
                 else:
                     tabela = Table(nome_tabela, metadata, autoload_with=engine)
-                
+
                 # Converter o DataFrame para uma lista de dicionários
-                registros = self.df.replace({np.nan: None}).to_dict(orient='records')
-                
+                registros = self.df.replace({np.nan: None}).to_dict(orient="records")
+
                 # Para cada registro, usar INSERT com ON DUPLICATE KEY UPDATE
                 with engine.begin() as connection:
                     for registro in registros:
@@ -169,8 +183,10 @@ class PersistenceManager:
                             {col: stmt.inserted[col] for col in update_columns}
                         )
                         connection.execute(stmt)
-                
-                print(f'Dados salvos na tabela "{nome_tabela}" do banco MySQL "{DB_NAME}".')
+
+                print(
+                    f'Dados salvos na tabela "{nome_tabela}" do banco MySQL "{DB_NAME}".'
+                )
             except Exception as e:
                 print("Erro ao salvar os dados no banco de dados MySQL:", e)
         else:
@@ -194,10 +210,10 @@ class PersistenceManager:
         # Transformar os dados
         self.transformarDados(chave_json)
 
-        # Salvar no banco 
+        # Salvar no banco
         self.salvarMysql(nome_tabela, unique_columns, update_columns)
 
-        # self.salvarSqlite(nome_tabela, unique_columns, update_columns)
+        #self.salvarSqlite(nome_tabela, unique_columns, update_columns)
 
         # Salvar em CSV
         # self.salvarCsv(nome_arquivo)
