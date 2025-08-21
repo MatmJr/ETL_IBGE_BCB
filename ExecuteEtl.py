@@ -3,16 +3,16 @@ from etl.bcb import *
 
 update = UpdateDB()
 
-periodo = "201401-201701"
-periodo_trimestre = "-2"
+periodo = "202001-202508"
+periodo_trimestre = "-25"
 
-bcb_tri = "20161"
+bcb_tri = "20252"
 
-update.UpdatePmc(periodo)
-update.UpdatePmcAtividades(periodo)
-update.UpdatePmsAtividades(periodo)
-update.UpdatePmsAtividadesLocalidades(periodo)
-update.UpdatePnadcTaxaOcupacao(periodo_trimestre)
-update.UpdateIpcaVariacaoMensal(periodo)
+# update.UpdatePmc(periodo)
+# update.UpdatePmcAtividades(periodo)
+# update.UpdatePmsAtividades(periodo)
+# update.UpdatePmsAtividadesLocalidades(periodo)
+# update.UpdatePnadcTaxaOcupacao(periodo_trimestre)
+# update.UpdateIpcaVariacaoMensal(periodo)
 
 update.UpdateBancoCentral(bcb_tri)
